@@ -131,7 +131,9 @@ function Home() {
                       {inner}
                     </Link>
                   ) : (
-                    <Link to="/products" search={{ category: c.slug, sub: "all", q: "" }} className={cardClass}>
+                   // <Link to="/products" search={{ category: c.slug, sub: "all", q: "" }} className={cardClass}>  
+                    <Link to="/products" search={{ category: c.slug }} className={cardClass}>  
+                 
                       {inner}
                     </Link>
                   )}
