@@ -74,35 +74,14 @@ function ProductDetail() {
       "@type": "Product",
       name: product.name,
       description: product.metaDescription || product.description,
+      image: product.image.startsWith("http")
+        ? product.image
+        : `https://www.steinerinterior.com${product.image}`,
       sku: product.id,
       category: catLabel,
       brand: {
         "@type": "Brand",
         name: "Steiner Design Interior",
-      },
-      offers: {
-        "@type": "Offer",
-        url: canonicalUrl,
-        priceCurrency: "PKR",
-        availability: "https://schema.org/InStock",
-        itemCondition: "https://schema.org/NewCondition",
-        areaServed: [
-          { "@type": "City", name: "Rawalpindi" },
-          { "@type": "City", name: "Islamabad" },
-          { "@type": "Country", name: "Pakistan" },
-        ],
-        seller: {
-          "@type": "HomeAndConstructionBusiness",
-          name: "Steiner Design Interior",
-          url: "https://www.steinerinterior.com",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "Main Murree Road, Shamsabad",
-            addressLocality: "Rawalpindi",
-            addressRegion: "Punjab",
-            addressCountry: "PK",
-          },
-        },
       },
     },
     {
@@ -353,8 +332,6 @@ function ProductDetail() {
     </>
   );
 }
-
-
 
 
 
