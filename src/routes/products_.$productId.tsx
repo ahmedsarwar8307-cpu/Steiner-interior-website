@@ -2,7 +2,6 @@
 
 
 
-
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check, ChevronDown, MapPin, Ruler } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
@@ -69,21 +68,6 @@ function ProductDetail() {
   const canonicalUrl = `https://www.steinerinterior.com/products/${product.id}`;
 
   const structuredData = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: product.name,
-      description: product.metaDescription || product.description,
-      image: product.image.startsWith("http")
-        ? product.image
-        : `https://www.steinerinterior.com${product.image}`,
-      sku: product.id,
-      category: catLabel,
-      brand: {
-        "@type": "Brand",
-        name: "Steiner Design Interior",
-      },
-    },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -332,8 +316,6 @@ function ProductDetail() {
     </>
   );
 }
-
-
 
 
 /*
